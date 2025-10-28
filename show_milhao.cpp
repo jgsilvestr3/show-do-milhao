@@ -111,6 +111,7 @@ int main() {
                 break;
             case '5':
                 printf("\nVoce decidiu parar!!!\n");
+                printf("Seu premio total foi de R$ %.2f\n", valor);
                 return 0;
                 
                 break;
@@ -190,6 +191,7 @@ int main() {
                 break;
             case '5':
                 printf("\nVoce decidiu parar!!!\n");
+                printf("Seu premio total foi de R$ %.2f\n", valor);
                 return 0;
                 
                 break;
@@ -252,7 +254,7 @@ int main() {
                     mostra_pergunta(perguntas[idx], nr_questao, valor, pular, plateia, universitario, carta);
                 }
                 else{
-                    printf("\na sua ajuda universitaria acabaou!!!\n");
+                    printf("\na sua ajuda universitaria acabou!!!\n");
                 }
                 break;
 
@@ -267,6 +269,7 @@ int main() {
                 break;
             case '5':
                 printf("\nVoce decidiu parar!!!\n");
+                printf("Seu premio total foi de R$ %.2f\n", valor);
                 return 0;
                 
                 break;
@@ -330,7 +333,7 @@ int main() {
                     mostra_pergunta(perguntas[idx], nr_questao, valor, pular, plateia, universitario, carta);
                 }
                 else{
-                    printf("\na sua ajuda universitaria acabaou!!!\n");
+                    printf("\na sua ajuda universitaria acabou!!!\n");
                 }
                 break;
 
@@ -345,6 +348,7 @@ int main() {
                 break;
             case '5':
                 printf("\nVoce decidiu parar!!!\n");
+                printf("Seu premio total foi de R$ %.2f\n", valor);
                 return 0;
                 
                 break;
@@ -470,10 +474,17 @@ void ajudaplateia(pergunta perguntas[], int*idx, int * plateia ){
         resposta[i] = resposta [j];
         resposta[j] = temp; 
     }
+    int cont[4] = {0,0,0,0};
+    for(i = 0; i < total; i++) {
+        if (resposta[i] == 'a') cont[0]++;
+        else if (resposta[i] == 'b') cont[1]++;
+        else if (resposta[i] == 'c') cont[2]++;
+        else if (resposta[i] == 'd') cont[3]++;
+    }
     printf("\nResposta da plateia:\n");
 
-    for(i=0; i<total; i++){
-        printf("%c  ", resposta[i]);
+    for(i=0; i<4; i++){
+        printf("%c = %d pessoas\n", opcoes[i], cont[i]);
     }
     
     *plateia -=1;
@@ -549,7 +560,3 @@ void ajudacarta(pergunta perguntas[], int*idx, int*carta){
 
     *carta -=1;
 }
-
-
-
-
